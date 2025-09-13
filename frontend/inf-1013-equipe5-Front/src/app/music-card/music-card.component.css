@@ -1,0 +1,43 @@
+.example-card {
+  max-width: 400px;
+  background-color: #bbdfee;
+}
+
+.example-header-image {
+  background-image: url('/assets/ressources/icon-musique.png');
+  background-size: cover;
+}
+
+.example-header-image1 {
+  background-image: url('/assets/ressources/icon-playlist.png');
+  background-size: cover;
+}
+
+.example-card:hover{
+  background-color: lightgreen;
+  transform: scale(115%);
+  transition: 150ms ease-in-out;
+}
+
+.display-button{
+  display: block;
+}
+
+.hidde-button{
+  display: none;
+}
+
+.error{
+  color: #310202;
+  background-color: #ee5050;
+}
+
+.success{
+  color : darkgreen;
+  background-color: lightgreen;
+}
+
+.info{
+  color: blue;
+  background-color: lightblue;
+}

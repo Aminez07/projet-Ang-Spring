@@ -1,0 +1,55 @@
+<app-toolbar></app-toolbar>
+
+<div class="lecteur-audio-container">
+    <!-- Partie Playlist -->
+    @if (hasPlaylist) {
+        <div class="playlist-container">
+            <h3 class="playlist-title">{{ sourceName ?? 'Playlist' }}</h3>
+            <ul class="playlist-list">
+                @for (t of playlist; track t.id) {
+                    <li (click)="selectTrack(t)" [class.active]="(titre$ | async)?.id === t.id">
+                        {{ t.name }}
+                        @if ((titre$ | async)?.id === t.id) {
+                            <span>🔊</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+
+    <!-- Partie Lecteur Audio -->
+    <div class="player-container">
+        <div class="player-image">
+            <img src="assets/ressources/music_track%20.png" alt="Titre" class="titre-icon">
+
+        </div>
+        <div class="player-info">
+            <h3>{{ (titre$ | async)?.name || 'Aucune piste' }}</h3>
+            <p>{{ (titre$ | async)?.artisteName || 'Artiste inconnu' }}</p>
+        </div>
+
+        @if (titre$ | async) {
+            <p>{{ (titre$ | async)?.description }}</p>
+            <div class="progress-container">
+                <span>{{ formatTime(currentTime$ | async) }}</span>
+                <input type="range" min="0"
+                       [max]="(duration$ | async) ?? 0"
+                       [value]="(currentTime$ | async) ?? 0"
+                       (input)="seekAudio($event)">
+                <span>{{ formatTime(currentTime$ | async) }}</span>
+            </div>
+        }
+
+        <div class="player-controls">
+            <button (click)="previousTrack()">⏮️</button>
+            <button (click)="togglePlayPause()">{{ (isPlaying$ | async) ? '⏸️' : '▶️' }}</button>
+            <button (click)="nextTrack()">⏭️</button>
+            <button (click)="repeatTrack()">🔁</button>
+        </div>
+        <div class="volume-container">
+            <mat-icon>volume_up</mat-icon>
+            <input type="range" min="0" max="1" step="0.01" [value]="volume$ | async" (input)="changeVolume($event)">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="mt-3 ms-4">
+  <a mat-button routerLink="/home">
+    <mat-icon>home</mat-icon>
+    Accueil
+  </a>
+</div>
+
+<div class="d-flex justify-content-center mx-auto mb-3">
+  <img src="assets/ressources/logo.png" width="30%" alt="logo" />
+</div>
+
+
+<mat-card>
+  <mat-card-header class="mb-4">
+    <mat-card-title class="">
+      <h2 class="">Ajouter un titre</h2>
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="success-message m-3">
+      {{successMessage}}
+    </div>
+    <div class="text-danger m-3">
+      {{errorMessage}}
+    </div>
+    <form [formGroup]="titreForm" (ngSubmit)="addTitre()">
+      <input type="hidden" formControlName="id">
+      <input type="hidden" formControlName="audioPath">
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Titre</mat-label>
+            <input matInput formControlName="name" placeholder="Entrez le titre">
+            @if (titreForm.get('name')?.invalid && titreForm.get('name')?.touched) {
+            <mat-error>Titre est requis</mat-error>
+            }
+          </mat-form-field>
+
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Style Musical</mat-label>
+            <mat-select formControlName="genre" placeholder="Choisissez un style musical">
+              <mat-option value="Pop">Pop</mat-option>
+              <mat-option value="Rock">Rock</mat-option>
+              <mat-option value="Jazz">Jazz</mat-option>
+              <mat-option value="Classique">Classique</mat-option>
+              <mat-option value="Rap">Rap</mat-option>
+              <mat-option value="Acoustique">Acoustique</mat-option>
+              <mat-option value="Électronique">Électronique</mat-option>
+              <mat-option value="Rnb">R&B</mat-option>
+              <mat-option value="Autre">Autre</mat-option>
+            </mat-select>
+            @if (titreForm.get('genre')?.invalid && titreForm.get('genre')?.touched) {
+            <mat-error>Style musical est requis</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" placeholder="Entrez une description"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Année</mat-label>
+            <input matInput type="number" formControlName="annee" min="1900" max="2100" placeholder="Année de sortie">
+            @if (titreForm.get('annee')?.invalid && titreForm.get('annee')?.touched) {
+            <mat-error>Année valide requise</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Nom du fichier audio</mat-label>
+            <input matInput formControlName="nomFichier" placeholder="Nom du fichier audio">
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Nom de l'image</mat-label>
+            <input matInput formControlName="nomImage" placeholder="Nom de l'image (optionnel)">
+          </mat-form-field>
+
+        </div>
+        <div class="col-md-6">
+          <div class="upload-card w-100"
+            style="background-color: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; height: 200px;">
+            <div class="upload-container d-flex flex-column align-items-center justify-content-center">
+              <input type="file" #fileInput hidden accept="audio/*" (change)="onFileSelected($event)"
+                formControlName="audioPath">
+              <button mat-stroked-button type="button" class="upload-btn" (click)="fileInput.click()"
+                style="padding: 16px; width: 100%;">
+                <mat-icon style="margin-right: 8px;">cloud_upload</mat-icon>
+                {{ selectedFile ? selectedFile.name : 'Chargez le titre ici' }}
+              </button>
+              @if (selectedFile) {
+              <p class="mt-2 text-muted">
+                {{ selectedFile.name }} ({{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB)
+              </p>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="col-12 mt-4">
+          <div class="d-flex justify-content-end">
+            <button type="submit" mat-raised-button color="primary" [disabled]="titreForm.invalid">
+              Ajouter
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

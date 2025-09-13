@@ -1,0 +1,57 @@
+<div class="mt-5 pt-3">
+  <div class="m-2">
+    <button mat-button (click)="goToHome()">
+      <mat-icon>home</mat-icon>
+        {{ translate('Accueil') }}
+    </button>
+  </div>
+
+  <div class="m-2">
+    <button mat-button (click)="displayNouveaute()">
+      <mat-icon>fiber_new</mat-icon>
+        {{ translate('Nouveauté') }}
+    </button>
+  </div>
+  <div class="m-2">
+    <button mat-button (click)="displayHistorique()">
+      <mat-icon [matBadge]="getNombreHistorique()" matBadgeOverlap="false" matBadgePosition="before">
+        history
+      </mat-icon>
+        {{ translate('Historique') }}
+    </button>
+  </div>
+  @if(getIsConnected()){
+    <div class="m-2">
+      <button mat-button (click)="displaySauvegarde()">
+        <mat-icon [matBadge]="getNombreSauvegarde()" matBadgeOverlap="false" matBadgePosition="before">save</mat-icon>
+          {{ translate('Sauvegardes') }}
+      </button>
+    </div>
+    <div class="m-2">
+      <button mat-button (click)="displayPlaylist()">
+        <mat-icon
+          [matBadge]="getNombrePlaylist()"
+          matBadgeOverlap="false"
+          matBadgePosition="before"
+        >
+          queue_music
+        </mat-icon>
+          {{ translate('Playlist') }}
+      </button>
+    </div>
+    @if(getUser()?.role === "artist"){
+      <div class="m-2">
+        <button mat-button routerLink="/ajouter_titre">
+          <mat-icon>list</mat-icon>
+            {{ translate('Ajouter un titre') }}
+        </button>
+      </div>
+      <div class="m-2">
+        <button mat-button routerLink="/gerer_titre">
+          <mat-icon>list</mat-icon>
+            {{ translate('Gérer vos titres') }}
+        </button>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,135 @@
+{
+  "titres": [
+    {
+      "id": "T1",
+      "name": "Shape of You",
+      "artisteName": "Ed Sheeran",
+      "description": "Hit song by Ed Sheeran",
+      "genre": "Pop",
+      "annee": 2017,
+      "nomFichier": "shape_of_you.mp3",
+      "nomImage": "shape_of_you.jpg",
+      "vue": 1500000,
+      "rate": [
+        3,
+        2,
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Blinding Lights",
+      "artisteName": "The Weeknd",
+      "description": "Popular song by The Weeknd",
+      "genre": "R&B",
+      "annee": 2019,
+      "nomFichier": "blinding_lights.mp3",
+      "nomImage": "blinding_lights.jpg",
+      "vue": 1800000,
+      "rate": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "1742998967313",
+      "name": "test",
+      "artisteName": "ed",
+      "genre": "pop",
+      "description": "",
+      "annee": 2025,
+      "nomFichier": "5_DERNIERE_CHANCE_feat_Franglish_Waiv_Franglish_128.mp3",
+      "audioPath": "assets/audio/5_DERNIERE_CHANCE_feat_Franglish_Waiv_Franglish_128.mp3",
+      "nomImage": "",
+      "vue": 0,
+      "rate": []
+    }
+  ],
+  "albums": [
+    {
+      "name": "Divide",
+      "annee": 2017,
+      "titres": [
+        "T1",
+        "T2"
+      ],
+      "id": "ab76"
+    },
+    {
+      "name": "After Hours",
+      "annee": 2020,
+      "titres": [
+        "T2"
+      ],
+      "id": "06bd"
+    }
+  ],
+  "artists": [
+    {
+      "idArtiste": "A1",
+      "fullName": "Ed Sheeran",
+      "age": 32,
+      "sex": "Homme",
+      "userName": "edsheeran",
+      "userEmail": "ed@example.com",
+      "password": "edmusic2023",
+      "role": "artist",
+      "titres": [
+        "T1"
+      ],
+      "albums": [
+        "Divide"
+      ],
+      "id": "2555"
+    }
+  ],
+  "users": [
+    {
+      "fullname": "Jean Dupont",
+      "age": 25,
+      "sex": "Homme",
+      "userName": "jdupont",
+      "userEmail": "jean@example.com",
+      "password": "password123",
+      "role": "auditeur",
+      "id": "aa50",
+      "sauvegardes": [],
+      "playlists": [],
+      "preferences": [],
+      "avatar": ""
+    },
+    {
+      "fullname": "Alice Martin",
+      "age": 22,
+      "sex": "Femme",
+      "userName": "aliceM",
+      "userEmail": "alice@example.com",
+      "password": "securepass",
+      "role": "auditeur",
+      "id": "75f7",
+      "sauvegardes": [],
+      "playlists": [],
+      "preferences": [],
+      "avatar": ""
+    },
+    {
+      "fullName": "Ed Sheeran",
+      "age": 32,
+      "sex": "Homme",
+      "userName": "edsheeran",
+      "userEmail": "ed@example.com",
+      "password": "edmusic2023",
+      "role": "artist",
+      "id": "2555",
+      "sauvegardes": [],
+      "playlists": [],
+      "preferences": [],
+      "avatar": ""
+    }
+  ]
+}

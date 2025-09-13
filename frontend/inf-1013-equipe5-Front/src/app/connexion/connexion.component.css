@@ -1,0 +1,10 @@
+.error-message{
+  text-align: center;
+  color: red;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.cursor-point{
+  cursor: pointer;
+}

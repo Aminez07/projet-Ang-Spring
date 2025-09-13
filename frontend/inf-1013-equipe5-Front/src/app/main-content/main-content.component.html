@@ -1,0 +1,144 @@
+<div class="mt-5 pt-3">
+@if(textFilter() === ""){
+  @if (contentFilter() === 5){
+
+  }
+  @else if (contentFilter() === 4){
+    <h3 class="mt-3">{{ translate('Playlist') }}</h3>
+    <mat-divider></mat-divider>
+    <div class="row">
+      @if (getPlaylists().length===0){
+        <div class="h2 text-danger">{{ translate('Aucune playlist') }}</div>
+      } @else {
+        @for (playlist of getPlaylists(); track playlist.nom) {
+          <div class="col mt-4 mx-2">
+            <app-playlist-card [playlist]="playlist" [param]="'playlist'" [id]="$index"></app-playlist-card>
+          </div>
+        }
+      }
+
+    </div>
+
+  } @else if (contentFilter() === 3){
+    <h3 class="mt-3">{{ translate('Sauvegardes') }}
+      @if(getSauvegarde().length > 0) {
+        <button mat-button class="mx-3" (click)="viderSauvegarde()">
+          <mat-icon>delete</mat-icon>
+          Vider
+        </button>
+      }
+    </h3>
+    <mat-divider></mat-divider>
+    <div class="row">
+      @if (getSauvegarde().length===0){
+        <div class="h2 text-danger">{{ translate('Aucune sauvegarde') }}</div>
+      } @else {
+        @for (titre of getSauvegarde(); track titre.id) {
+          <div class="col mt-4 mx-2">
+            <app-music-card [titre]="titre" [param]="'sauvegarde'"></app-music-card>
+          </div>
+        }
+      }
+
+    </div>
+
+  } @else if (contentFilter()===2){
+    <h3 class="mt-3">{{ translate('Historique de lecture') }}
+      @if(getHistorique().length > 0) {
+        <button mat-button class="mx-3" (click)="viderHistorique()">
+          <mat-icon>delete</mat-icon>
+          Vider
+        </button>
+      }
+    </h3>
+    <mat-divider></mat-divider>
+    <div class="row">
+      @if (getHistorique().length===0){
+        <div class="h2 text-danger">{{ translate('Historique de lecture') }}</div>
+      } @else {
+        @for (titre of getHistorique(); track $index) {
+          <div class="col mt-4 mx-2">
+            <app-music-card [titre]="titre" [param]="'historique'"></app-music-card>
+          </div>
+        }
+      }
+    </div>
+
+  } @else {
+    <h3 class="mt-3">{{ translate('Nouveauté') }}</h3>
+    <mat-divider></mat-divider>
+    <div class="row">
+
+      @for (titre of newTitles; track titre.id) {
+        <div class="col mt-4 mx-2">
+          <app-music-card [titre]="titre" [param]="'autre'"></app-music-card>
+        </div>
+      }
+    </div>
+
+    @if (contentFilter() === 0){
+      <h3 class="mt-3"> {{ translate('Musiques Populaires') }}</h3>
+      <mat-divider></mat-divider>
+      <div class="row">
+        @for (titre of popularTitles; track titre.id){
+          <div class="col mt-4 mx-2">
+            <app-music-card [titre]="titre" [param]="'autre'"></app-music-card>
+          </div>
+        }
+      </div>
+      <h3 class="mt-3"> {{ translate('Albums') }}</h3>
+      <mat-divider></mat-divider>
+      <div class="row">
+        @for (album of getAlbums(); track album.name){
+          <div class="col mt-4 mx-2">
+            <app-playlist-card [album]="album" [param]="'album'" [id]="$index"></app-playlist-card>
+          </div>
+        }
+      </div>
+    }
+  }
+
+} @else {
+  <p class="mt-2 text-decoration-underline">Résultat de la recherhe</p>
+  <h3 class="mt-3">Titres</h3>
+  <mat-divider></mat-divider>
+  <div class="row">
+    @if (filterTitles().length > 0){
+      @for (titre of filterTitles(); track titre.id){
+        <div class="col mt-4 mx-2">
+          <app-music-card [titre]="titre" [param]="'autre'"></app-music-card>
+        </div>
+      }
+
+    } @else {
+      {{"Aucun titre Trouvé"}}
+    }
+  </div>
+  <h3 class="mt-3">Albums</h3>
+  <mat-divider></mat-divider>
+  <div class="row">
+    @if (filterAlbums().length > 0){
+      @for (album of filterAlbums(); track album.name){
+        <div class="col mt-4 mx-2">
+          <app-playlist-card [album]="album" [param]="'album'" [id]="$index"></app-playlist-card>
+        </div>
+      }
+    } @else {
+      {{"Aucun titre Trouvé"}}
+    }
+  </div>
+  <h3 class="mt-3">Playlist</h3>
+  <mat-divider></mat-divider>
+  <div class="row">
+    @if (filterPlaylists().length > 0){
+      @for (playlist of filterPlaylists(); track playlist.nom){
+        <div class="col mt-4 mx-2">
+          <app-playlist-card [playlist]="playlist" [param]="'playlist'" [id]="$index"></app-playlist-card>
+        </div>
+      }
+    } @else {
+      {{"Aucun titre Trouvé"}}
+    }
+  </div>
+}
+</div>

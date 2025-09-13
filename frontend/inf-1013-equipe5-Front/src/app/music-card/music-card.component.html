@@ -1,0 +1,60 @@
+<mat-card class="example-card" appearance="outlined">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>{{titre().name}}</mat-card-title>
+    <mat-card-subtitle>
+      @for(x of getImageRank(); track $index){
+        <img [src]="x" width="15" alt="etoile">
+      }
+
+      {{ titre().vue }} vue(s)
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p>
+      {{titre().description}}
+    </p>
+    {{titre().annee}}
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-icon-button [matMenuTriggerFor]="menuPlaylist">
+      <mat-icon>playlist_add</mat-icon>
+    </button>
+    <mat-menu #menuPlaylist="matMenu" yPosition="above">
+      <button mat-menu-item (click)="openDialog()">
+        <mat-icon>fiber_new</mat-icon>
+        playlist
+      </button>
+      @for (p of playlists; track p.nom){
+        <button mat-menu-item (click)="addToPlaylist(p.nom)" [disabled]="isInPlaylist(p)">{{ p.nom }}</button>
+      }
+
+    </mat-menu>
+
+    <button mat-icon-button
+            (click)="sauvegarderTitre()"
+            [class]="param()==='autre'?'display-button':'hidde-button'"
+            [disabled]="isInSauvegarde()"
+    >
+      <mat-icon>save</mat-icon>
+    </button>
+
+    <button mat-icon-button
+            (click)="deleteToSauvegardeOrHistorique(param())"
+            [class]="param()==='sauvegarde' || param()==='historique'?'display-button':'hidde-button'"
+    >
+      <mat-icon>delete</mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="openLecteur(titre())">
+      @if (getIsCurrentPlay()){
+        <img src="../../assets/ressources/sound.gif" alt="gif playing">
+      } @else {
+        <mat-icon>play_circle</mat-icon>
+      }
+    </button>
+
+
+  </mat-card-actions>
+</mat-card>

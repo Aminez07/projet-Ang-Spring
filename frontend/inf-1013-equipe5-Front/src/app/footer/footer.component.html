@@ -1,0 +1,49 @@
+<div class="row footer">
+    <div class="col-md-5 text-start fonte">
+        <div>&copy; 2025 MusicSpace INF1013: Environnement de développement et composantes logicielles</div>
+        <div>Par :•AMINE CHADJAA • ROMUALD ASONMENE • TEDDY FOUODJI • JONATHAN HENRY </div>
+    </div>
+  <div class="col-md-2">
+    <a href="#"><img src="./assets/ressources/facebook-icon.png" alt="facebook icon"></a>
+
+    <a href="#"><img src="./assets/ressources/icon-x.png" alt="facebook icon"></a>
+
+    <a href="#"><img src="./assets/ressources/linkedin-icon.png" alt="facebook icon"></a>
+  </div>
+  <div class="col-md-5">
+    <div class="mini-player" *ngIf="titre$ | async as titre">
+
+      <div class="controls">
+        <div>
+          <button mat-button (click)="openLecteur(titre)">
+            <img src="assets/ressources/sound1.gif" width="60" alt="playing gif"> <strong>{{ titre.name }}</strong>
+          </button>
+        </div>
+        @if (titre$ | async) {
+
+            <input type="range" min="0"
+                   [max]="(duration$ | async) ?? 0"
+                   [value]="(currentTime$ | async) ?? 0"
+                   (input)="seekAudio($event)">
+
+        }
+
+        <div>
+          <button mat-icon-button (click)="togglePlayPause()">
+            <mat-icon>
+              {{ (isPlaying$ | async) ? 'pause' : 'play_arrow' }}
+            </mat-icon>
+          </button>
+          <button mat-icon-button (click)="repeatTrack()">
+            <mat-icon>repeat</mat-icon>
+          </button>
+        </div>
+        <div>
+          <mat-icon>volume_up</mat-icon>
+          <input type="range" min="0" max="1" step="0.01" [value]="volume$ | async" (input)="changeVolume($event)">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

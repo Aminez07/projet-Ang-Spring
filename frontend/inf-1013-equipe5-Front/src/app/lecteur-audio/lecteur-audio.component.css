@@ -1,0 +1,87 @@
+.lecteur-audio-container {
+    display: flex;
+    gap: 20px;
+    background: #87CEEB;
+    padding: 20px;
+    border-radius: 15px;
+}
+.titre-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Playlist */
+.playlist-container {
+    width: 30%;
+    background: #d3d3d3;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.playlist-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.playlist-list {
+    list-style: none;
+    padding: 0;
+}
+
+.playlist-list li {
+    padding: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.playlist-list li:hover, .playlist-list .active {
+    background: #bbb;
+    font-weight: bold;
+}
+
+/* Player */
+.player-container {
+    width: 60%;
+    background: #333;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.player-info {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+}

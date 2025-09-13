@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center mx-auto">
+  <img src="assets/ressources/logo.png" width="30%" alt="logo" />
+</div>
+
+<div class="profile-container">
+  <mat-card class="profile-card">
+    <mat-card-title class="title">Modification de profil</mat-card-title>
+    <mat-card-content>
+      <form>
+        <mat-form-field class="full-width">
+          <mat-label>Nom</mat-label>
+          <input matInput [(ngModel)]="updatedUser.fullname" name="fullname" [disabled]="!editMode" />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Prénom</mat-label>
+          <input matInput [(ngModel)]="updatedUser.prenom" name="prenom" [disabled]="!editMode" />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Nom d'utilisateur</mat-label>
+          <input matInput [(ngModel)]="updatedUser.userName" name="username" [disabled]="!editMode" />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="updatedUser.userEmail" name="email" [disabled]="!editMode" />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Téléphone</mat-label>
+          <input matInput [(ngModel)]="updatedUser.telephone" name="telephone" [disabled]="!editMode" />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput [(ngModel)]="updatedUser.password" name="password" type="password" [disabled]="!editMode" />
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="actions">
+      <button mat-raised-button color="primary" (click)="activerEdition()" [hidden]="editMode">
+        Modifier
+      </button>
+      <button mat-stroked-button color="accent" (click)="retourAccueil()">
+        Retour à l'accueil
+      </button>
+
+      <div [hidden]="!editMode">
+        <button mat-raised-button color="primary" (click)="enregistrerModifications()">
+          Soumettre
+        </button>
+        <button mat-stroked-button color="warn" (click)="annulerModifications()">
+          Annuler
+        </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

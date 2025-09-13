@@ -1,0 +1,114 @@
+  <div class="text-end bg-primary-subtle p-2">
+    <button mat-button mat-dialog-close>
+      <mat-icon>close</mat-icon> Fermer
+    </button>
+  </div>
+  <div class="text-center">
+    <div class="rounded-bottom text-center">
+      <img src="assets/ressources/playlist-img.png" alt="musiques" width="100%" class="rounded-4">
+    </div>
+    <div class="text-center mt-3">
+      <button mat-button mat-stroked-button
+              (click)="sauvegarderTitres()"
+              [class]="param==='album'?'display-button':'hidde-button'"
+      >
+        <mat-icon>save</mat-icon> Sauvegarder tout
+      </button>
+        <button mat-button
+                (click)="openLecteur(
+          undefined,
+          param === 'album' ? getAlbum() : undefined,
+          param === 'playlist' ? signal(getPlaylist()) : undefined)">
+            <mat-icon>play_circle</mat-icon> Lecture
+        </button>
+    </div>
+
+    @if (param=="album"){
+      <div class="h2 text-center">{{param}} : {{getAlbum()?.name}} {{getAlbum()?.annee}} </div>
+      @for (titre of getTitresAlbum(); track titre.id){
+        <div class="d-flex justify-content-between flex-row align-items-center m-3">
+          <div>
+            <img src="assets/ressources/icon-musique.png">{{titre.name}} ({{titre.annee}})
+          </div>
+          <div>
+            {{titre.genre}}
+          </div>
+          <div>
+            {{titre.vue}} vue(s)
+          </div>
+          <div>
+            @for(x of getImageRank(titre); track $index){
+              <img [src]="x" width="15" alt="etoile">
+            }
+          </div>
+          <div>
+            <button mat-icon-button
+                    (click)="sauvegarderTitre(titre)"
+                    [disabled]="isInSauvegarde(titre.id)"
+            >
+              <mat-icon>save</mat-icon>
+            </button>
+          </div>
+          <div>
+            <button mat-icon-button (click)="openLecteurTitre(titre)">
+              @if (titre.id === currentPlayTitre?.id){
+                <img src="../../assets/ressources/sound.gif" alt="gif playing">
+              } @else {
+                <mat-icon>play_circle</mat-icon>
+              }
+            </button>
+          </div>
+
+        </div>
+
+      }
+    } @else {
+      <div class="h2 text-center">{{param}} : {{getPlaylist()?.nom}} </div>
+      @for (titre of getTitresPlaylist(); track titre.id){
+        <div class="d-flex justify-content-between flex-row align-items-center m-3">
+          <div>
+            <img src="assets/ressources/icon-musique.png">{{titre.name}} ({{titre.annee}})
+          </div>
+          <div>
+            {{titre.genre}}
+          </div>
+          <div>
+            {{titre.vue}} vue(s)
+          </div>
+          <div>
+            @for(x of getImageRank(titre); track $index){
+              <img [src]="x" width="15" alt="etoile">
+            }
+          </div>
+          <div>
+            <button mat-icon-button
+                    (click)="sauvegarderTitre(titre)"
+                    [disabled]="isInSauvegarde(titre.id)"
+            >
+              <mat-icon>save</mat-icon>
+            </button>
+          </div>
+          <div>
+            <button mat-icon-button
+                    (click)="deleteTitreInPlaylist(titre)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          <div>
+            <button mat-icon-button (click)="openLecteur(titre)">
+              @if (titre.id === currentPlayTitre?.id){
+                <img src="../../assets/ressources/sound.gif" alt="gif playing">
+              } @else {
+                <mat-icon>play_circle</mat-icon>
+              }
+            </button>
+          </div>
+
+        </div>
+      }
+    }
+  </div>
+
+
+

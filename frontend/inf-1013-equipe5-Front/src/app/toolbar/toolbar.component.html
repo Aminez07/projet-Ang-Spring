@@ -1,0 +1,86 @@
+<mat-toolbar>
+    <div class="img-size">
+        <img src="assets/ressources/logo.png" width="100%" alt="logo"/>
+    </div>
+
+    <div class="m-3">
+        <button mat-button mat-stroked-button [matMenuTriggerFor]="mainMenu">
+            <mat-icon>menu</mat-icon>
+            {{ translate('Menu') }}
+        </button>
+        <mat-menu #mainMenu="matMenu">
+            <button mat-menu-item (click)="displayNouveaute()">{{ translate('Nouveauté') }}</button>
+            <button mat-menu-item (click)="displayHistorique()">{{ translate('Historique') }}</button>
+            @if(getIsConnected()){
+                <button mat-menu-item (click)="displaySauvegarde()" >{{ translate('Sauvegardes') }}</button>
+                <button mat-menu-item (click)="displayPlaylists()">{{ translate('Playlists') }}</button>
+                @if(getUser()?.role === "artist"){
+                    <button mat-menu-item >{{ translate('Gérer vos titres') }}</button>
+                }
+            }
+        </mat-menu>
+    </div>
+
+    <div>
+        <button mat-button (click)="goToHome()">
+            <mat-icon>home</mat-icon>
+            {{ translate('Accueil') }}
+        </button>
+    </div>
+
+    <span class="example-spacer"></span>
+
+    <div class="pt-3 me-5">
+        <mat-form-field appearance="outline">
+            <mat-label>{{ translate('Titre, Artiste ...') }}</mat-label>
+            <input matInput [ngModel]="textFilter" (ngModelChange)="setTextFilterEvent($event)" />
+            <button matSuffix mat-icon-button aria-label="Search" (click)="resetFilter()">
+                @if (textFilter!==""){
+                    <mat-icon>close</mat-icon>
+                }
+            </button>
+        </mat-form-field>
+    </div>
+
+    @if (!getIsConnected()){
+        <div class="example-flex-container">
+            <div>
+                <button mat-button routerLink="/signin">
+                    <mat-icon>app_registration</mat-icon>
+                    {{ translate("S'inscrire") }}
+                </button>
+            </div>
+            <div>
+                <a mat-stroked-button routerLink="/login">
+                    <mat-icon>login</mat-icon>
+                    {{ translate('Se connecter') }}
+                </a>
+            </div>
+        </div>
+    } @else {
+        <div class="example-flex-container me-4 pt-3">
+            <div mat-card-avatar
+                 class="example-header-image"
+                 [matMenuTriggerFor]="userProfile"
+                 [style]="avatarUrl">
+                {{avatarName}}
+            </div>
+            <mat-menu #userProfile="matMenu">
+                <button mat-menu-item routerLink="/profil">
+                    <mat-icon>person</mat-icon> {{ translate('Mon Profil') }}
+                </button>
+                <button mat-menu-item (click)="deconnexion($event)">
+                    {{ translate('Déconnexion') }}
+                </button>
+            </mat-menu>
+        </div>
+    }
+
+    <div class="m-3">
+        <button mat-button mat-stroked-button [matMenuTriggerFor]="menu">{{ getLanguage() ?? defaultLanguage }}</button>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="changeLanguage('Francais')">Français</button>
+            <button mat-menu-item (click)="changeLanguage('Anglais')">Anglais</button>
+        </mat-menu>
+    </div>
+</mat-toolbar>

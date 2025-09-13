@@ -1,0 +1,125 @@
+<div class="mt-3 ms-4">
+  <a mat-button routerLink="/home">
+    <mat-icon>home</mat-icon>
+    Accueil
+  </a>
+</div>
+
+<div class="d-flex justify-content-center mx-auto mb-3">
+  <img src="assets/ressources/logo.png" width="30%" alt="logo"/>
+</div>
+
+<div class="d-flex justify-content-center vh-70 mt-5">
+    <div class="card p-4 shadow-lg rounded w-50">
+        <h2 class="text-center">Création d'un compte</h2>
+
+        <!-- Ajout du formGroup -->
+        <form [formGroup]="inscriptionForm">
+
+            <!-- ÉTAPE 1 : Email -->
+            @if (step === 1) {
+                <div>
+                    <mat-form-field class="w-100">
+                        <mat-label>Email</mat-label>
+                        <input matInput formControlName="email" name="email" type="email">
+                        @if (inscriptionForm.get('email')?.invalid && inscriptionForm.get('email')?.touched) {
+                            <mat-error>Email invalide ou requis</mat-error>
+                        }
+                    </mat-form-field>
+                    <div class="text-center">
+                        <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="!isStepValid()">Suivant</button>
+                    </div>
+                </div>
+            }
+
+            <!-- ÉTAPE 2 : Mot de passe -->
+            @if (step === 2) {
+                <div>
+                    <mat-form-field class="w-100">
+                        <mat-label>Mot de passe</mat-label>
+                        <input matInput formControlName="password" name="password" type="password">
+                    </mat-form-field>
+                    <p class="text-muted">Le mot de passe doit contenir :</p>
+                    <ul class="list-group">
+                        <li class="list-group-item">Une majuscule</li>
+                        <li class="list-group-item">Un chiffre ou un caractère spécial</li>
+                        <li class="list-group-item">8 caractères minimum</li>
+                    </ul>
+                    <div class="text-center mt-3">
+                        <button mat-raised-button color="warn" (click)="prevStep()">Retour</button>
+                        <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="!isStepValid()">Suivant</button>
+                    </div>
+                </div>
+            }
+
+            <!-- ÉTAPE 3 : Informations personnelles -->
+            @if (step === 3) {
+                <div>
+                    <mat-form-field class="w-100">
+                        <mat-label>Votre prénom</mat-label>
+                        <input matInput formControlName="prenom" name="prenom" type="text">
+                    </mat-form-field>
+
+                    <mat-form-field class="w-100">
+                        <mat-label>Votre nom</mat-label>
+                        <input matInput formControlName="fullname" name="fullname" type="text">
+                    </mat-form-field>
+
+                    <mat-form-field class="w-100">
+                        <mat-label>Nom d'utilisateur</mat-label>
+                        <input matInput formControlName="username" name="username" type="text">
+                    </mat-form-field>
+
+                    <mat-form-field class="w-100">
+                        <mat-label>Téléphone</mat-label>
+                        <input matInput formControlName="telephone" name="telephone" type="tel">
+                    </mat-form-field>
+
+                    <mat-form-field class="w-100">
+                        <mat-label>Date de naissance</mat-label>
+                        <input matInput formControlName="birthdate" name="birthdate" type="date">
+                    </mat-form-field>
+
+                    <mat-label>Sexe</mat-label>
+                    <mat-radio-group formControlName="gender" name="gender">
+                        <mat-radio-button value="Homme">Homme</mat-radio-button>
+                        <mat-radio-button value="Femme">Femme</mat-radio-button>
+                        <mat-radio-button value="Binaire">Binaire</mat-radio-button>
+                        <mat-radio-button value="Non défini">Non défini</mat-radio-button>
+                    </mat-radio-group>
+
+                    <h3 class="mt-3">Rôle</h3>
+                    <mat-radio-group formControlName="role">
+                        <mat-radio-button value="auditeur">🎧 Auditeur</mat-radio-button>
+                        <mat-radio-button value="artist">🎤 Artiste</mat-radio-button>
+                    </mat-radio-group>
+
+                    <div class="text-center mt-3">
+                        <button mat-raised-button color="warn" (click)="prevStep()">Retour</button>
+                        <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="!isStepValid()">Suivant</button>
+                    </div>
+                </div>
+            }
+
+
+            <!-- ÉTAPE 4 : Récapitulatif avant soumission -->
+            @if (step === 4) {
+                <div>
+                    <h3>Récapitulatif</h3>
+                    <p><strong>Email :</strong> {{ inscriptionForm.value?.email }}</p>
+                    <p><strong>Nom :</strong> {{ inscriptionForm.value?.fullname }}</p>
+                    <p><strong>Nom d'utilisateur :</strong> {{ inscriptionForm.value?.username }}</p>
+                    <p><strong>Date de naissance :</strong> {{ inscriptionForm.value?.birthdate }}</p>
+                    <p><strong>Sexe :</strong> {{ inscriptionForm.value?.gender }}</p>
+                    <p><strong>Rôle :</strong> {{ inscriptionForm.value.role }}</p>
+                    <div class="text-center mt-3">
+                        <button mat-raised-button color="warn" (click)="prevStep()">Retour</button>
+                        <button mat-raised-button color="accent" (click)="submitForm()">Créer un compte</button>
+                    </div>
+                </div>
+            }
+
+        </form>
+    </div>
+
+</div>

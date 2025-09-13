@@ -1,0 +1,91 @@
+{
+  "titresSansAlbum": [
+    {
+      "name": "Titre Libre 1",
+      "description": "Un titre sans album",
+      "genre": "Rock",
+      "annee": 2025,
+      "nomFichier": "audio1.mp3",
+      "nomImage": "audio1",
+      "vue": 157,
+      "audioPath": "audio1.mp3",
+      "artisteName": "Artiste Indépendant"
+    },
+    {
+      "name": "Titre Libre 2",
+      "description": "Un autre titre libre",
+      "genre": "Jazz",
+      "annee": 2024,
+      "nomFichier": "audio2.mp3",
+      "nomImage": "audio2",
+      "vue": 345,
+      "audioPath": "audio2.mp3",
+      "artisteName": "Musicien Solo"
+    },
+    {
+      "name": "Titre Libre 3",
+      "description": "Titre expérimental",
+      "genre": "Électronique",
+      "annee": 2023,
+      "nomFichier": "audio3.mp3",
+      "nomImage": "audio3",
+      "vue": 28,
+      "audioPath": "audio3.mp3",
+      "artisteName": "DJ Mystère"
+    },
+    {
+      "name": "Titre Libre 4",
+      "description": "Un bon morceau acoustique",
+      "genre": "Acoustique",
+      "annee": 2022,
+      "nomFichier": "audio4.mp3",
+      "nomImage": "audio4",
+      "vue": 12304,
+      "audioPath": "audio4.mp3",
+      "artisteName": "Guitariste Talentueux"
+    },
+    {
+      "name": "Titre Libre 5",
+      "description": "Titre pop entraînant",
+      "genre": "Pop",
+      "annee": 2021,
+      "nomFichier": "audio5.mp3",
+      "nomImage": "audio5",
+      "vue": 67012,
+      "audioPath": "audio5.mp3",
+      "artisteName": "Chanteur Étoile"
+    }
+  ],
+  "albums": [
+    {
+      "name": "Album Rock",
+      "annee": 2025,
+      "titres": [
+        { "name": "Rock Anthem", "description": "Un classique rock", "genre": "Rock", "annee": 2025, "nomFichier": "rock1.mp3", "nomImage": "rock1", "vue": 2340, "audioPath": "rock1.mp3", "artisteName": "Band A" },
+        { "name": "Guitar Solo", "description": "Solo épique", "genre": "Rock", "annee": 2025, "nomFichier": "rock2.mp3", "nomImage": "rock2", "vue": 46723, "audioPath": "rock2.mp3", "artisteName": "Band A" },
+        { "name": "Drums Madness", "description": "Batteur en feu", "genre": "Rock", "annee": 2025, "nomFichier": "rock3.mp3", "nomImage": "rock3", "vue": 72625, "audioPath": "rock3.mp3", "artisteName": "Band A" },
+        { "name": "Final Act", "description": "Dernier morceau puissant", "genre": "Rock", "annee": 2025, "nomFichier": "rock4.mp3", "nomImage": "rock4", "vue": 42322, "audioPath": "rock4.mp3", "artisteName": "Band A" }
+      ]
+    },
+    {
+      "name": "Album Jazz",
+      "annee": 2024,
+      "titres": [
+        { "name": "Smooth Jazz", "description": "Ambiance feutrée", "genre": "Jazz", "annee": 2024, "nomFichier": "jazz1.mp3", "nomImage": "jazz1", "vue": 2340, "audioPath": "jazz1.mp3", "artisteName": "Quartet B" },
+        { "name": "Saxophone Dreams", "description": "Solo de sax incroyable", "genre": "Jazz", "annee": 2025, "nomFichier": "jazz2.mp3", "nomImage": "jazz2", "vue": 4242, "audioPath": "jazz2.mp3", "artisteName": "Quartet B" },
+        { "name": "Piano Flow", "description": "Impro de piano magique", "genre": "Jazz", "annee": 2024, "nomFichier": "jazz3.mp3", "nomImage": "jazz3", "vue": 86764, "audioPath": "jazz3.mp3", "artisteName": "Quartet B" },
+        { "name": "Double Bass Groove", "description": "Rythme entraînant", "genre": "Jazz", "annee": 2024, "nomFichier": "jazz4.mp3", "nomImage": "jazz4", "vue": 71600, "audioPath": "jazz4.mp3", "artisteName": "Quartet B" }
+      ]
+    },
+    {
+      "name": "Album Électronique",
+      "annee": 2023,
+      "titres": [
+        { "name": "Deep Bass", "description": "Basses puissantes", "genre": "Électronique", "annee": 2023, "audioPath": "electro1.mp3", "artisteName": "DJ X" },
+        { "name": "Synthwave Journey", "description": "Ambiance rétro futuriste", "genre": "Électronique", "annee": 2023, "audioPath": "electro2.mp3", "artisteName": "DJ X" },
+        { "name": "Festival Vibes", "description": "Un son parfait pour danser", "genre": "Électronique", "annee": 2023, "audioPath": "electro3.mp3", "artisteName": "DJ X" },
+        { "name": "Drop the Beat", "description": "Drop monstrueux", "genre": "Électronique", "annee": 2023, "audioPath": "electro4.mp3", "artisteName": "DJ X" }
+      ]
+    }
+  ]
+}
